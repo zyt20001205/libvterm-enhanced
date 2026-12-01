@@ -24,6 +24,9 @@ my ( $hin, $hout, $hpid );
    $hpid = open2 $hout, $hin, @command or die "Cannot open2 harness - $!";
 }
 
+# The native Windows harness writes CRLF even when the driver uses MSYS Perl.
+binmode $hout, ":crlf";
+
 my $exitcode = 0;
 
 my $command;
@@ -206,7 +209,7 @@ sub do_line
    }
 }
 
-open my $test, "<", $ARGV[0] or die "Cannot open test script $ARGV[0] - $!";
+open my $test, "<:crlf", $ARGV[0] or die "Cannot open test script $ARGV[0] - $!";
 
 while( my $line = <$test> ) {
    $linenum++;
