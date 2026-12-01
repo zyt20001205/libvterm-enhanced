@@ -1,0 +1,154 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 248" width="860" height="248">
+<rect width="860" height="248" rx="10" fill="#202428"/>
+<text x="158" y="31" font-family="system-ui, sans-serif" font-size="18" fill="#e3e9ee">Upstream libvterm 0.3.3</text>
+<path d="M16 50 H844" stroke="#39424a"/>
+<text x="16" y="77" font-family="system-ui, sans-serif" font-size="15" fill="#b5c2cc">OSC 8 link</text>
+<text x="158" y="77" font-family="monospace" font-size="16" fill="#e3e9ee">B</text>
+<text x="168" y="77" font-family="monospace" font-size="16" fill="#e3e9ee">u</text>
+<text x="178" y="77" font-family="monospace" font-size="16" fill="#e3e9ee">i</text>
+<text x="188" y="77" font-family="monospace" font-size="16" fill="#e3e9ee">l</text>
+<text x="198" y="77" font-family="monospace" font-size="16" fill="#e3e9ee">d</text>
+<text x="218" y="77" font-family="monospace" font-size="16" fill="#e3e9ee">f</text>
+<text x="228" y="77" font-family="monospace" font-size="16" fill="#e3e9ee">a</text>
+<text x="238" y="77" font-family="monospace" font-size="16" fill="#e3e9ee">i</text>
+<text x="248" y="77" font-family="monospace" font-size="16" fill="#e3e9ee">l</text>
+<text x="258" y="77" font-family="monospace" font-size="16" fill="#e3e9ee">e</text>
+<text x="268" y="77" font-family="monospace" font-size="16" fill="#e3e9ee">d</text>
+<text x="288" y="77" font-family="monospace" font-size="16" fill="#e3e9ee">i</text>
+<text x="298" y="77" font-family="monospace" font-size="16" fill="#e3e9ee">n</text>
+<text x="318" y="77" font-family="monospace" font-size="16" fill="#e3e9ee">p</text>
+<text x="328" y="77" font-family="monospace" font-size="16" fill="#e3e9ee">a</text>
+<text x="338" y="77" font-family="monospace" font-size="16" fill="#e3e9ee">r</text>
+<text x="348" y="77" font-family="monospace" font-size="16" fill="#e3e9ee">s</text>
+<text x="358" y="77" font-family="monospace" font-size="16" fill="#e3e9ee">e</text>
+<text x="368" y="77" font-family="monospace" font-size="16" fill="#e3e9ee">r</text>
+<text x="378" y="77" font-family="monospace" font-size="16" fill="#e3e9ee">.</text>
+<text x="388" y="77" font-family="monospace" font-size="16" fill="#e3e9ee">c</text>
+<text x="398" y="77" font-family="monospace" font-size="16" fill="#e3e9ee">:</text>
+<text x="408" y="77" font-family="monospace" font-size="16" fill="#e3e9ee">4</text>
+<text x="418" y="77" font-family="monospace" font-size="16" fill="#e3e9ee">2</text>
+<text x="158" y="99" font-family="system-ui, sans-serif" font-size="13" fill="#acbac6">No link target</text>
+<path d="M16 114 H844" stroke="#39424a"/>
+<text x="16" y="141" font-family="system-ui, sans-serif" font-size="15" fill="#b5c2cc">Faint</text>
+<text x="158" y="141" font-family="monospace" font-size="16" fill="#e3e9ee">N</text>
+<text x="168" y="141" font-family="monospace" font-size="16" fill="#e3e9ee">o</text>
+<text x="178" y="141" font-family="monospace" font-size="16" fill="#e3e9ee">r</text>
+<text x="188" y="141" font-family="monospace" font-size="16" fill="#e3e9ee">m</text>
+<text x="198" y="141" font-family="monospace" font-size="16" fill="#e3e9ee">a</text>
+<text x="208" y="141" font-family="monospace" font-size="16" fill="#e3e9ee">l</text>
+<text x="238" y="141" font-family="monospace" font-size="16" fill="#e3e9ee">F</text>
+<text x="248" y="141" font-family="monospace" font-size="16" fill="#e3e9ee">a</text>
+<text x="258" y="141" font-family="monospace" font-size="16" fill="#e3e9ee">i</text>
+<text x="268" y="141" font-family="monospace" font-size="16" fill="#e3e9ee">n</text>
+<text x="278" y="141" font-family="monospace" font-size="16" fill="#e3e9ee">t</text>
+<text x="308" y="141" font-family="monospace" font-size="16" fill="#e3e9ee">N</text>
+<text x="318" y="141" font-family="monospace" font-size="16" fill="#e3e9ee">o</text>
+<text x="328" y="141" font-family="monospace" font-size="16" fill="#e3e9ee">r</text>
+<text x="338" y="141" font-family="monospace" font-size="16" fill="#e3e9ee">m</text>
+<text x="348" y="141" font-family="monospace" font-size="16" fill="#e3e9ee">a</text>
+<text x="358" y="141" font-family="monospace" font-size="16" fill="#e3e9ee">l</text>
+<path d="M16 178 H844" stroke="#39424a"/>
+<text x="16" y="205" font-family="system-ui, sans-serif" font-size="15" fill="#b5c2cc">Overline</text>
+<text x="158" y="205" font-family="monospace" font-size="16" fill="#e3e9ee">N</text>
+<text x="168" y="205" font-family="monospace" font-size="16" fill="#e3e9ee">o</text>
+<text x="178" y="205" font-family="monospace" font-size="16" fill="#e3e9ee">r</text>
+<text x="188" y="205" font-family="monospace" font-size="16" fill="#e3e9ee">m</text>
+<text x="198" y="205" font-family="monospace" font-size="16" fill="#e3e9ee">a</text>
+<text x="208" y="205" font-family="monospace" font-size="16" fill="#e3e9ee">l</text>
+<text x="238" y="205" font-family="monospace" font-size="16" fill="#e3e9ee">O</text>
+<text x="248" y="205" font-family="monospace" font-size="16" fill="#e3e9ee">v</text>
+<text x="258" y="205" font-family="monospace" font-size="16" fill="#e3e9ee">e</text>
+<text x="268" y="205" font-family="monospace" font-size="16" fill="#e3e9ee">r</text>
+<text x="278" y="205" font-family="monospace" font-size="16" fill="#e3e9ee">l</text>
+<text x="288" y="205" font-family="monospace" font-size="16" fill="#e3e9ee">i</text>
+<text x="298" y="205" font-family="monospace" font-size="16" fill="#e3e9ee">n</text>
+<text x="308" y="205" font-family="monospace" font-size="16" fill="#e3e9ee">e</text>
+<text x="338" y="205" font-family="monospace" font-size="16" fill="#e3e9ee">N</text>
+<text x="348" y="205" font-family="monospace" font-size="16" fill="#e3e9ee">o</text>
+<text x="358" y="205" font-family="monospace" font-size="16" fill="#e3e9ee">r</text>
+<text x="368" y="205" font-family="monospace" font-size="16" fill="#e3e9ee">m</text>
+<text x="378" y="205" font-family="monospace" font-size="16" fill="#e3e9ee">a</text>
+<text x="388" y="205" font-family="monospace" font-size="16" fill="#e3e9ee">l</text>
+<text x="515" y="31" font-family="system-ui, sans-serif" font-size="18" fill="#e3e9ee">libvterm-enhanced</text>
+<text x="515" y="77" font-family="monospace" font-size="16" fill="#e3e9ee">B</text>
+<text x="525" y="77" font-family="monospace" font-size="16" fill="#e3e9ee">u</text>
+<text x="535" y="77" font-family="monospace" font-size="16" fill="#e3e9ee">i</text>
+<text x="545" y="77" font-family="monospace" font-size="16" fill="#e3e9ee">l</text>
+<text x="555" y="77" font-family="monospace" font-size="16" fill="#e3e9ee">d</text>
+<text x="575" y="77" font-family="monospace" font-size="16" fill="#e3e9ee">f</text>
+<text x="585" y="77" font-family="monospace" font-size="16" fill="#e3e9ee">a</text>
+<text x="595" y="77" font-family="monospace" font-size="16" fill="#e3e9ee">i</text>
+<text x="605" y="77" font-family="monospace" font-size="16" fill="#e3e9ee">l</text>
+<text x="615" y="77" font-family="monospace" font-size="16" fill="#e3e9ee">e</text>
+<text x="625" y="77" font-family="monospace" font-size="16" fill="#e3e9ee">d</text>
+<text x="645" y="77" font-family="monospace" font-size="16" fill="#e3e9ee">i</text>
+<text x="655" y="77" font-family="monospace" font-size="16" fill="#e3e9ee">n</text>
+<text x="675" y="77" font-family="monospace" font-size="16" fill="#7dddc2">p</text>
+<path d="M675 79 h10" stroke="#7dddc2"/>
+<text x="685" y="77" font-family="monospace" font-size="16" fill="#7dddc2">a</text>
+<path d="M685 79 h10" stroke="#7dddc2"/>
+<text x="695" y="77" font-family="monospace" font-size="16" fill="#7dddc2">r</text>
+<path d="M695 79 h10" stroke="#7dddc2"/>
+<text x="705" y="77" font-family="monospace" font-size="16" fill="#7dddc2">s</text>
+<path d="M705 79 h10" stroke="#7dddc2"/>
+<text x="715" y="77" font-family="monospace" font-size="16" fill="#7dddc2">e</text>
+<path d="M715 79 h10" stroke="#7dddc2"/>
+<text x="725" y="77" font-family="monospace" font-size="16" fill="#7dddc2">r</text>
+<path d="M725 79 h10" stroke="#7dddc2"/>
+<text x="735" y="77" font-family="monospace" font-size="16" fill="#7dddc2">.</text>
+<path d="M735 79 h10" stroke="#7dddc2"/>
+<text x="745" y="77" font-family="monospace" font-size="16" fill="#7dddc2">c</text>
+<path d="M745 79 h10" stroke="#7dddc2"/>
+<text x="755" y="77" font-family="monospace" font-size="16" fill="#7dddc2">:</text>
+<path d="M755 79 h10" stroke="#7dddc2"/>
+<text x="765" y="77" font-family="monospace" font-size="16" fill="#7dddc2">4</text>
+<path d="M765 79 h10" stroke="#7dddc2"/>
+<text x="775" y="77" font-family="monospace" font-size="16" fill="#7dddc2">2</text>
+<path d="M775 79 h10" stroke="#7dddc2"/>
+<text x="515" y="99" font-family="system-ui, sans-serif" font-size="13" fill="#acbac6">https://example.org/src/parser.c#L42</text>
+<text x="515" y="141" font-family="monospace" font-size="16" fill="#e3e9ee">N</text>
+<text x="525" y="141" font-family="monospace" font-size="16" fill="#e3e9ee">o</text>
+<text x="535" y="141" font-family="monospace" font-size="16" fill="#e3e9ee">r</text>
+<text x="545" y="141" font-family="monospace" font-size="16" fill="#e3e9ee">m</text>
+<text x="555" y="141" font-family="monospace" font-size="16" fill="#e3e9ee">a</text>
+<text x="565" y="141" font-family="monospace" font-size="16" fill="#e3e9ee">l</text>
+<text x="595" y="141" font-family="monospace" font-size="16" fill="#8b9095">F</text>
+<text x="605" y="141" font-family="monospace" font-size="16" fill="#8b9095">a</text>
+<text x="615" y="141" font-family="monospace" font-size="16" fill="#8b9095">i</text>
+<text x="625" y="141" font-family="monospace" font-size="16" fill="#8b9095">n</text>
+<text x="635" y="141" font-family="monospace" font-size="16" fill="#8b9095">t</text>
+<text x="665" y="141" font-family="monospace" font-size="16" fill="#e3e9ee">N</text>
+<text x="675" y="141" font-family="monospace" font-size="16" fill="#e3e9ee">o</text>
+<text x="685" y="141" font-family="monospace" font-size="16" fill="#e3e9ee">r</text>
+<text x="695" y="141" font-family="monospace" font-size="16" fill="#e3e9ee">m</text>
+<text x="705" y="141" font-family="monospace" font-size="16" fill="#e3e9ee">a</text>
+<text x="715" y="141" font-family="monospace" font-size="16" fill="#e3e9ee">l</text>
+<text x="515" y="205" font-family="monospace" font-size="16" fill="#e3e9ee">N</text>
+<text x="525" y="205" font-family="monospace" font-size="16" fill="#e3e9ee">o</text>
+<text x="535" y="205" font-family="monospace" font-size="16" fill="#e3e9ee">r</text>
+<text x="545" y="205" font-family="monospace" font-size="16" fill="#e3e9ee">m</text>
+<text x="555" y="205" font-family="monospace" font-size="16" fill="#e3e9ee">a</text>
+<text x="565" y="205" font-family="monospace" font-size="16" fill="#e3e9ee">l</text>
+<text x="595" y="205" font-family="monospace" font-size="16" fill="#e3e9ee">O</text>
+<path d="M595 191 h10" stroke="#e3e9ee"/>
+<text x="605" y="205" font-family="monospace" font-size="16" fill="#e3e9ee">v</text>
+<path d="M605 191 h10" stroke="#e3e9ee"/>
+<text x="615" y="205" font-family="monospace" font-size="16" fill="#e3e9ee">e</text>
+<path d="M615 191 h10" stroke="#e3e9ee"/>
+<text x="625" y="205" font-family="monospace" font-size="16" fill="#e3e9ee">r</text>
+<path d="M625 191 h10" stroke="#e3e9ee"/>
+<text x="635" y="205" font-family="monospace" font-size="16" fill="#e3e9ee">l</text>
+<path d="M635 191 h10" stroke="#e3e9ee"/>
+<text x="645" y="205" font-family="monospace" font-size="16" fill="#e3e9ee">i</text>
+<path d="M645 191 h10" stroke="#e3e9ee"/>
+<text x="655" y="205" font-family="monospace" font-size="16" fill="#e3e9ee">n</text>
+<path d="M655 191 h10" stroke="#e3e9ee"/>
+<text x="665" y="205" font-family="monospace" font-size="16" fill="#e3e9ee">e</text>
+<path d="M665 191 h10" stroke="#e3e9ee"/>
+<text x="695" y="205" font-family="monospace" font-size="16" fill="#e3e9ee">N</text>
+<text x="705" y="205" font-family="monospace" font-size="16" fill="#e3e9ee">o</text>
+<text x="715" y="205" font-family="monospace" font-size="16" fill="#e3e9ee">r</text>
+<text x="725" y="205" font-family="monospace" font-size="16" fill="#e3e9ee">m</text>
+<text x="735" y="205" font-family="monospace" font-size="16" fill="#e3e9ee">a</text>
+<text x="745" y="205" font-family="monospace" font-size="16" fill="#e3e9ee">l</text>
+</svg>

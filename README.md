@@ -8,6 +8,24 @@ A C terminal emulation library derived from [Neovim's libvterm fork](https://git
 
 The public cell layout differs from upstream. Build consumers against the headers provided with this fork.
 
+## Gallery
+
+Both columns receive the same terminal input. The gallery compares the screen cells returned by upstream libvterm 0.3.3 and this fork.
+
+### Links and text styles
+
+The link target belongs to the cells containing `parser.c:42`. A renderer can use it to open the file or show a tooltip. Faint and overline apply to the middle word, then reset before the final word.
+
+![The enhanced cells retain the target URI, faint intensity and overline.](gallery/terminal-styles.svg)
+
+### Unicode cell width
+
+The green bar marks the first column after each sample. “Split writes” sends the woman emoji first, then the joiner and laptop in a second write. The final row sends an `e` followed by ten combining accents.
+
+![A family emoji occupies eight cells upstream and two in the enhanced library. The final cell retains six versus eleven code points.](gallery/unicode-cells.svg)
+
+The fork also inherits Neovim's scrollback continuation flag. For example, when a long command wraps onto two rows and scrolls into history, a frontend can copy it as one line while preserving an explicit newline.
+
 ## Build and test
 
 The library requires a C99 compiler, CMake 3.31 or later, and ICU (i18n and uc). The standalone test suite also uses Perl.
@@ -20,9 +38,7 @@ ctest --test-dir build --output-on-failure
 
 For a standalone library-only build, configure with `-DBUILD_TESTING=OFF`. When included with `add_subdirectory()`, link the `libvterm-enhanced` static target. Its include directory and link dependencies are supplied by CMake.
 
-## Visual comparison
-
-Run `python examples/compare.py` in each terminal, using the same frontend, font, size, and theme for both builds. The sample prints identical OSC 8, SGR, and Unicode input. Hover over the link to check its target and compare the position of the bars after each emoji. The script also writes raw UTF-8 and escape sequences when redirected to a file.
+To regenerate the two gallery images, install upstream libvterm 0.3.3 and run `python gallery/compare.py` after the standalone build. For custom locations, pass `--original` and `--harness`. Run `python gallery/compare.py --sample` to print the ANSI sample in your current terminal.
 
 ## License
 

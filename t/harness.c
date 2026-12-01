@@ -1176,6 +1176,8 @@ int main(int argc, char **argv)
         if(cell.attrs.bold)      printf("B");
         if(cell.attrs.underline) printf("U%d", cell.attrs.underline);
         if(cell.attrs.italic)    printf("I");
+        if(cell.attrs.dim)       printf("D");
+        if(cell.attrs.overline)  printf("O");
         if(cell.attrs.blink)     printf("K");
         if(cell.attrs.reverse)   printf("R");
         if(cell.attrs.font)      printf("F%d", cell.attrs.font);
@@ -1192,6 +1194,10 @@ int main(int argc, char **argv)
         printf(" bg=");
         vterm_screen_convert_color_to_rgb(screen, &cell.bg);
         print_color(&cell.bg);
+        if(cell.uri) {
+          const char *uri = vterm_screen_get_uri(screen, cell.uri);
+          if(uri) printf(" uri=%s", uri);
+        }
         printf("\n");
       }
       else if(strstartswith(line, "?screen_eol ")) {

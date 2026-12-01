@@ -1,0 +1,152 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 376" width="860" height="376">
+<rect width="860" height="376" rx="10" fill="#202428"/>
+<text x="158" y="31" font-family="system-ui, sans-serif" font-size="18" fill="#e3e9ee">Upstream libvterm 0.3.3</text>
+<path d="M16 50 H844" stroke="#39424a"/>
+<text x="16" y="77" font-family="system-ui, sans-serif" font-size="15" fill="#b5c2cc">ASCII</text>
+<rect x="158" y="57" width="31" height="27" fill="none" stroke="#424c55"/>
+<text x="161" y="77" font-family="monospace" font-size="16" fill="#e3e9ee">A</text>
+<rect x="189" y="57" width="31" height="27" fill="none" stroke="#424c55"/>
+<text x="192" y="77" font-family="monospace" font-size="16" fill="#e3e9ee">B</text>
+<rect x="220" y="57" width="31" height="27" fill="none" stroke="#424c55"/>
+<text x="223" y="77" font-family="monospace" font-size="16" fill="#7dddc2">|</text>
+<rect x="251" y="57" width="31" height="27" fill="none" stroke="#424c55"/>
+<rect x="282" y="57" width="31" height="27" fill="none" stroke="#424c55"/>
+<rect x="313" y="57" width="31" height="27" fill="none" stroke="#424c55"/>
+<rect x="344" y="57" width="31" height="27" fill="none" stroke="#424c55"/>
+<rect x="375" y="57" width="31" height="27" fill="none" stroke="#424c55"/>
+<rect x="406" y="57" width="31" height="27" fill="none" stroke="#424c55"/>
+<rect x="437" y="57" width="31" height="27" fill="none" stroke="#424c55"/>
+<text x="158" y="101" font-family="system-ui, sans-serif" font-size="13" fill="#acbac6">2 cells</text>
+<path d="M16 114 H844" stroke="#39424a"/>
+<text x="16" y="141" font-family="system-ui, sans-serif" font-size="15" fill="#b5c2cc">Joined emoji</text>
+<rect x="158" y="121" width="31" height="27" fill="none" stroke="#424c55"/>
+<text x="161" y="141" font-family="monospace" font-size="16" fill="#e3e9ee">👩‍</text>
+<rect x="189" y="121" width="31" height="27" fill="none" stroke="#424c55"/>
+<rect x="220" y="121" width="31" height="27" fill="none" stroke="#424c55"/>
+<text x="223" y="141" font-family="monospace" font-size="16" fill="#e3e9ee">💻</text>
+<rect x="251" y="121" width="31" height="27" fill="none" stroke="#424c55"/>
+<rect x="282" y="121" width="31" height="27" fill="none" stroke="#424c55"/>
+<text x="285" y="141" font-family="monospace" font-size="16" fill="#7dddc2">|</text>
+<rect x="313" y="121" width="31" height="27" fill="none" stroke="#424c55"/>
+<rect x="344" y="121" width="31" height="27" fill="none" stroke="#424c55"/>
+<rect x="375" y="121" width="31" height="27" fill="none" stroke="#424c55"/>
+<rect x="406" y="121" width="31" height="27" fill="none" stroke="#424c55"/>
+<rect x="437" y="121" width="31" height="27" fill="none" stroke="#424c55"/>
+<text x="158" y="165" font-family="system-ui, sans-serif" font-size="13" fill="#acbac6">4 cells</text>
+<path d="M16 178 H844" stroke="#39424a"/>
+<text x="16" y="205" font-family="system-ui, sans-serif" font-size="15" fill="#b5c2cc">Family</text>
+<rect x="158" y="185" width="31" height="27" fill="none" stroke="#424c55"/>
+<text x="161" y="205" font-family="monospace" font-size="16" fill="#e3e9ee">👨‍</text>
+<rect x="189" y="185" width="31" height="27" fill="none" stroke="#424c55"/>
+<rect x="220" y="185" width="31" height="27" fill="none" stroke="#424c55"/>
+<text x="223" y="205" font-family="monospace" font-size="16" fill="#e3e9ee">👩‍</text>
+<rect x="251" y="185" width="31" height="27" fill="none" stroke="#424c55"/>
+<rect x="282" y="185" width="31" height="27" fill="none" stroke="#424c55"/>
+<text x="285" y="205" font-family="monospace" font-size="16" fill="#e3e9ee">👧‍</text>
+<rect x="313" y="185" width="31" height="27" fill="none" stroke="#424c55"/>
+<rect x="344" y="185" width="31" height="27" fill="none" stroke="#424c55"/>
+<text x="347" y="205" font-family="monospace" font-size="16" fill="#e3e9ee">👦</text>
+<rect x="375" y="185" width="31" height="27" fill="none" stroke="#424c55"/>
+<rect x="406" y="185" width="31" height="27" fill="none" stroke="#424c55"/>
+<text x="409" y="205" font-family="monospace" font-size="16" fill="#7dddc2">|</text>
+<rect x="437" y="185" width="31" height="27" fill="none" stroke="#424c55"/>
+<text x="158" y="229" font-family="system-ui, sans-serif" font-size="13" fill="#acbac6">8 cells</text>
+<path d="M16 242 H844" stroke="#39424a"/>
+<text x="16" y="269" font-family="system-ui, sans-serif" font-size="15" fill="#b5c2cc">Split writes</text>
+<rect x="158" y="249" width="31" height="27" fill="none" stroke="#424c55"/>
+<text x="161" y="269" font-family="monospace" font-size="16" fill="#e3e9ee">👩‍</text>
+<rect x="189" y="249" width="31" height="27" fill="none" stroke="#424c55"/>
+<rect x="220" y="249" width="31" height="27" fill="none" stroke="#424c55"/>
+<text x="223" y="269" font-family="monospace" font-size="16" fill="#e3e9ee">💻</text>
+<rect x="251" y="249" width="31" height="27" fill="none" stroke="#424c55"/>
+<rect x="282" y="249" width="31" height="27" fill="none" stroke="#424c55"/>
+<text x="285" y="269" font-family="monospace" font-size="16" fill="#7dddc2">|</text>
+<rect x="313" y="249" width="31" height="27" fill="none" stroke="#424c55"/>
+<rect x="344" y="249" width="31" height="27" fill="none" stroke="#424c55"/>
+<rect x="375" y="249" width="31" height="27" fill="none" stroke="#424c55"/>
+<rect x="406" y="249" width="31" height="27" fill="none" stroke="#424c55"/>
+<rect x="437" y="249" width="31" height="27" fill="none" stroke="#424c55"/>
+<text x="158" y="293" font-family="system-ui, sans-serif" font-size="13" fill="#acbac6">4 cells</text>
+<path d="M16 306 H844" stroke="#39424a"/>
+<text x="16" y="333" font-family="system-ui, sans-serif" font-size="15" fill="#b5c2cc">Combining marks</text>
+<rect x="158" y="313" width="31" height="27" fill="none" stroke="#424c55"/>
+<text x="161" y="333" font-family="monospace" font-size="16" fill="#e3e9ee">é́́́́</text>
+<rect x="189" y="313" width="31" height="27" fill="none" stroke="#424c55"/>
+<text x="192" y="333" font-family="monospace" font-size="16" fill="#7dddc2">|</text>
+<rect x="220" y="313" width="31" height="27" fill="none" stroke="#424c55"/>
+<rect x="251" y="313" width="31" height="27" fill="none" stroke="#424c55"/>
+<rect x="282" y="313" width="31" height="27" fill="none" stroke="#424c55"/>
+<rect x="313" y="313" width="31" height="27" fill="none" stroke="#424c55"/>
+<rect x="344" y="313" width="31" height="27" fill="none" stroke="#424c55"/>
+<rect x="375" y="313" width="31" height="27" fill="none" stroke="#424c55"/>
+<rect x="406" y="313" width="31" height="27" fill="none" stroke="#424c55"/>
+<rect x="437" y="313" width="31" height="27" fill="none" stroke="#424c55"/>
+<text x="158" y="357" font-family="system-ui, sans-serif" font-size="13" fill="#acbac6">1 cell · 6 code points retained</text>
+<text x="515" y="31" font-family="system-ui, sans-serif" font-size="18" fill="#e3e9ee">libvterm-enhanced</text>
+<rect x="515" y="57" width="31" height="27" fill="none" stroke="#424c55"/>
+<text x="518" y="77" font-family="monospace" font-size="16" fill="#e3e9ee">A</text>
+<rect x="546" y="57" width="31" height="27" fill="none" stroke="#424c55"/>
+<text x="549" y="77" font-family="monospace" font-size="16" fill="#e3e9ee">B</text>
+<rect x="577" y="57" width="31" height="27" fill="none" stroke="#424c55"/>
+<text x="580" y="77" font-family="monospace" font-size="16" fill="#7dddc2">|</text>
+<rect x="608" y="57" width="31" height="27" fill="none" stroke="#424c55"/>
+<rect x="639" y="57" width="31" height="27" fill="none" stroke="#424c55"/>
+<rect x="670" y="57" width="31" height="27" fill="none" stroke="#424c55"/>
+<rect x="701" y="57" width="31" height="27" fill="none" stroke="#424c55"/>
+<rect x="732" y="57" width="31" height="27" fill="none" stroke="#424c55"/>
+<rect x="763" y="57" width="31" height="27" fill="none" stroke="#424c55"/>
+<rect x="794" y="57" width="31" height="27" fill="none" stroke="#424c55"/>
+<text x="515" y="101" font-family="system-ui, sans-serif" font-size="13" fill="#acbac6">2 cells</text>
+<rect x="515" y="121" width="31" height="27" fill="none" stroke="#424c55"/>
+<text x="518" y="141" font-family="monospace" font-size="16" fill="#e3e9ee">👩‍💻</text>
+<rect x="546" y="121" width="31" height="27" fill="none" stroke="#424c55"/>
+<rect x="577" y="121" width="31" height="27" fill="none" stroke="#424c55"/>
+<text x="580" y="141" font-family="monospace" font-size="16" fill="#7dddc2">|</text>
+<rect x="608" y="121" width="31" height="27" fill="none" stroke="#424c55"/>
+<rect x="639" y="121" width="31" height="27" fill="none" stroke="#424c55"/>
+<rect x="670" y="121" width="31" height="27" fill="none" stroke="#424c55"/>
+<rect x="701" y="121" width="31" height="27" fill="none" stroke="#424c55"/>
+<rect x="732" y="121" width="31" height="27" fill="none" stroke="#424c55"/>
+<rect x="763" y="121" width="31" height="27" fill="none" stroke="#424c55"/>
+<rect x="794" y="121" width="31" height="27" fill="none" stroke="#424c55"/>
+<text x="515" y="165" font-family="system-ui, sans-serif" font-size="13" fill="#acbac6">2 cells</text>
+<rect x="515" y="185" width="31" height="27" fill="none" stroke="#424c55"/>
+<text x="518" y="205" font-family="monospace" font-size="16" fill="#e3e9ee">👨‍👩‍👧‍👦</text>
+<rect x="546" y="185" width="31" height="27" fill="none" stroke="#424c55"/>
+<rect x="577" y="185" width="31" height="27" fill="none" stroke="#424c55"/>
+<text x="580" y="205" font-family="monospace" font-size="16" fill="#7dddc2">|</text>
+<rect x="608" y="185" width="31" height="27" fill="none" stroke="#424c55"/>
+<rect x="639" y="185" width="31" height="27" fill="none" stroke="#424c55"/>
+<rect x="670" y="185" width="31" height="27" fill="none" stroke="#424c55"/>
+<rect x="701" y="185" width="31" height="27" fill="none" stroke="#424c55"/>
+<rect x="732" y="185" width="31" height="27" fill="none" stroke="#424c55"/>
+<rect x="763" y="185" width="31" height="27" fill="none" stroke="#424c55"/>
+<rect x="794" y="185" width="31" height="27" fill="none" stroke="#424c55"/>
+<text x="515" y="229" font-family="system-ui, sans-serif" font-size="13" fill="#acbac6">2 cells</text>
+<rect x="515" y="249" width="31" height="27" fill="none" stroke="#424c55"/>
+<text x="518" y="269" font-family="monospace" font-size="16" fill="#e3e9ee">👩‍💻</text>
+<rect x="546" y="249" width="31" height="27" fill="none" stroke="#424c55"/>
+<rect x="577" y="249" width="31" height="27" fill="none" stroke="#424c55"/>
+<text x="580" y="269" font-family="monospace" font-size="16" fill="#7dddc2">|</text>
+<rect x="608" y="249" width="31" height="27" fill="none" stroke="#424c55"/>
+<rect x="639" y="249" width="31" height="27" fill="none" stroke="#424c55"/>
+<rect x="670" y="249" width="31" height="27" fill="none" stroke="#424c55"/>
+<rect x="701" y="249" width="31" height="27" fill="none" stroke="#424c55"/>
+<rect x="732" y="249" width="31" height="27" fill="none" stroke="#424c55"/>
+<rect x="763" y="249" width="31" height="27" fill="none" stroke="#424c55"/>
+<rect x="794" y="249" width="31" height="27" fill="none" stroke="#424c55"/>
+<text x="515" y="293" font-family="system-ui, sans-serif" font-size="13" fill="#acbac6">2 cells</text>
+<rect x="515" y="313" width="31" height="27" fill="none" stroke="#424c55"/>
+<text x="518" y="333" font-family="monospace" font-size="16" fill="#e3e9ee">é́́́́́́́́́</text>
+<rect x="546" y="313" width="31" height="27" fill="none" stroke="#424c55"/>
+<text x="549" y="333" font-family="monospace" font-size="16" fill="#7dddc2">|</text>
+<rect x="577" y="313" width="31" height="27" fill="none" stroke="#424c55"/>
+<rect x="608" y="313" width="31" height="27" fill="none" stroke="#424c55"/>
+<rect x="639" y="313" width="31" height="27" fill="none" stroke="#424c55"/>
+<rect x="670" y="313" width="31" height="27" fill="none" stroke="#424c55"/>
+<rect x="701" y="313" width="31" height="27" fill="none" stroke="#424c55"/>
+<rect x="732" y="313" width="31" height="27" fill="none" stroke="#424c55"/>
+<rect x="763" y="313" width="31" height="27" fill="none" stroke="#424c55"/>
+<rect x="794" y="313" width="31" height="27" fill="none" stroke="#424c55"/>
+<text x="515" y="357" font-family="system-ui, sans-serif" font-size="13" fill="#acbac6">1 cell · 11 code points retained</text>
+</svg>
