@@ -20,6 +20,10 @@ ctest --test-dir build --output-on-failure
 
 For a standalone library-only build, configure with `-DBUILD_TESTING=OFF`. When included with `add_subdirectory()`, link the `libvterm-enhanced` static target. Its include directory and link dependencies are supplied by CMake.
 
+## Visual comparison
+
+Run `python examples/compare.py` in each terminal, using the same frontend, font, size, and theme for both builds. The sample prints identical OSC 8, SGR, and Unicode input. Hover over the link to check its target and compare the position of the bars after each emoji. The script also writes raw UTF-8 and escape sequences when redirected to a file.
+
 ## License
 
 [MIT](LICENSE).
