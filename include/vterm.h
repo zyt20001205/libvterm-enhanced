@@ -553,6 +553,10 @@ typedef struct {
   int (*sb_clear)(void* user);
   /* ABI-compat this is only used if vterm_screen_callbacks_has_pushline4() is called */
   int (*sb_pushline4)(int cols, const VTermScreenCell *cells, bool continuation, void *user);
+  /* Opt in with vterm_screen_callbacks_has_popline4() after setting callbacks.
+   * Return 0 if history is empty; otherwise fill cells, set *continuation
+   * if this row continues the preceding row, and return 1. */
+  int (*sb_popline4)(int cols, VTermScreenCell *cells, bool *continuation, void *user);
 } VTermScreenCallbacks;
 
 VTermScreen *vterm_obtain_screen(VTerm *vt);
@@ -561,6 +565,7 @@ void  vterm_screen_set_callbacks(VTermScreen *screen, const VTermScreenCallbacks
 void *vterm_screen_get_cbdata(VTermScreen *screen);
 
 void vterm_screen_callbacks_has_pushline4(VTermScreen *screen);
+void vterm_screen_callbacks_has_popline4(VTermScreen *screen);
 
 void  vterm_screen_set_unrecognised_fallbacks(VTermScreen *screen, const VTermStateFallbacks *fallbacks, void *user);
 void *vterm_screen_get_unrecognised_fbdata(VTermScreen *screen);

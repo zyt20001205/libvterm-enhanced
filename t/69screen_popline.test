@@ -1,0 +1,79 @@
+INIT
+RESIZE 4,5
+WANTSTATE
+WANTSCREEN
+RESET
+
+!Shrink saves a wrapped line and its continuation
+WANTSCREEN bB
+PUSH "ABCDEFG\r\nHI\r\nJK"
+  ?lineinfo 1 = cont
+RESIZE 2,5
+  sb_pushline 5 = 41 42 43 44 45
+  sb_pushline 5 cont = 46 47
+  ?screen_row 0 = "HI"
+  ?cursor = 1,2
+
+!Grow one row: the first visible row continues a line still in history
+RESIZE 3,5
+  sb_popline4 5 cont
+  ?screen_row 0 = "FG"
+  ?lineinfo 0 = cont
+  ?lineinfo 1 =
+  ?cursor = 2,2
+
+!Reflow stops at the top and preserves the link to the restored row
+WANTSCREEN r
+RESIZE 4,5
+  sb_popline4 5
+  ?screen_row 0 = "ABCDE"
+  ?lineinfo 0 =
+  ?screen_row 1 = "FG"
+  ?lineinfo 1 = cont
+  ?screen_row 2 = "HI"
+  ?lineinfo 2 =
+  ?screen_row 3 = "JK"
+  ?cursor = 3,2
+
+!An empty popline4 stops backfill without calling the legacy callback
+RESIZE 5,5
+  ?screen_row 0 = "ABCDE"
+  ?lineinfo 1 = cont
+  ?screen_row 4 = ""
+  ?cursor = 3,2
+
+!Without reflow a wrapped line can straddle the history boundary
+WANTSCREEN -r
+RESIZE 3,5
+  sb_pushline 5 = 41 42 43 44 45
+  ?screen_row 0 = "FG"
+  ?lineinfo 0 = cont
+RESIZE 5,5
+  sb_popline4 5
+  ?screen_row 0 = "ABCDE"
+  ?lineinfo 1 = cont
+  ?screen_row 4 = ""
+
+!One resize pops two rows in reverse order, then runs out of history
+RESIZE 2,5
+  sb_pushline 5 = 41 42 43 44 45
+  sb_pushline 5 cont = 46 47
+RESIZE 5,5
+  sb_popline4 5 cont
+  sb_popline4 5
+  ?screen_row 0 = "ABCDE"
+  ?lineinfo 0 =
+  ?screen_row 1 = "FG"
+  ?lineinfo 1 = cont
+  ?screen_row 2 = "HI"
+  ?lineinfo 2 =
+  ?screen_row 3 = "JK"
+  ?screen_row 4 = ""
+  ?cursor = 3,2
+
+!Re-registering without the opt-in uses the legacy pop callback
+WANTSCREEN -B
+RESIZE 6,5
+  sb_popline 5
+  ?lineinfo 0 =
+  ?lineinfo 2 = cont

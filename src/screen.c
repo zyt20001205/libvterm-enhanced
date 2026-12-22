@@ -52,6 +52,7 @@ struct VTermScreen
   const VTermScreenCallbacks *callbacks;
   void *cbdata;
   bool callbacks_has_pushline4;
+  bool callbacks_has_popline4;
 
   VTermDamageSize damage_merge;
   /* start_row == -1 => no damage */
@@ -211,23 +212,81 @@ static int putglyph(VTermGlyphInfo *info, VTermPos pos, void *user)
 
 static void sb_pushline_from_row(VTermScreen *screen, int row, bool continuation)
 {
+  const VTermScreenCallbacks *callbacks = screen->callbacks;
+  if(!callbacks)
+    return;
+
+  bool use_pushline4 = screen->callbacks_has_pushline4 && callbacks->sb_pushline4;
+  if(!use_pushline4 && !callbacks->sb_pushline)
+    return;
+
   VTermPos pos = { .row = row };
   for(pos.col = 0; pos.col < screen->cols; pos.col++)
     vterm_screen_get_cell(screen, pos, screen->sb_buffer + pos.col);
 
-  if(screen->callbacks_has_pushline4 && screen->callbacks->sb_pushline4)
-    (screen->callbacks->sb_pushline4)(screen->cols, screen->sb_buffer, continuation, screen->cbdata);
+  if(use_pushline4)
+    callbacks->sb_pushline4(screen->cols, screen->sb_buffer, continuation, screen->cbdata);
   else
-    (screen->callbacks->sb_pushline)(screen->cols, screen->sb_buffer, screen->cbdata);
+    callbacks->sb_pushline(screen->cols, screen->sb_buffer, screen->cbdata);
+}
+
+static bool sb_popline_to_row(VTermScreen *screen, ScreenCell *row, int new_cols, VTermLineInfo *lineinfo)
+{
+  const VTermScreenCallbacks *callbacks = screen->callbacks;
+  if(!callbacks)
+    return false;
+
+  bool continuation = false;
+  if(screen->callbacks_has_popline4 && callbacks->sb_popline4) {
+    if(!callbacks->sb_popline4(screen->cols, screen->sb_buffer, &continuation, screen->cbdata))
+      return false;
+  }
+  else if(!callbacks->sb_popline || !callbacks->sb_popline(screen->cols, screen->sb_buffer, screen->cbdata))
+    return false;
+
+  lineinfo->continuation = continuation;
+  int col;
+  for(col = 0; col < screen->cols && col < new_cols; col += screen->sb_buffer[col].width) {
+    VTermScreenCell *src = &screen->sb_buffer[col];
+    ScreenCell *dst = &row[col];
+
+    for(int i = 0; i < VTERM_MAX_CHARS_PER_CELL; i++) {
+      dst->chars[i] = src->chars[i];
+      if(!src->chars[i])
+        break;
+    }
+
+    dst->pen.bold      = src->attrs.bold;
+    dst->pen.underline = src->attrs.underline;
+    dst->pen.italic    = src->attrs.italic;
+    dst->pen.blink     = src->attrs.blink;
+    dst->pen.reverse   = src->attrs.reverse ^ screen->global_reverse;
+    dst->pen.conceal   = src->attrs.conceal;
+    dst->pen.strike    = src->attrs.strike;
+    dst->pen.font      = src->attrs.font;
+    dst->pen.small     = src->attrs.small;
+    dst->pen.baseline  = src->attrs.baseline;
+    dst->pen.uri       = src->uri;
+    dst->pen.dim       = src->attrs.dim;
+    dst->pen.overline  = src->attrs.overline;
+
+    dst->pen.fg = src->fg;
+    dst->pen.bg = src->bg;
+
+    if(src->width == 2 && col < (new_cols-1))
+      (dst + 1)->chars[0] = (uint32_t) -1;
+  }
+  for( ; col < new_cols; col++)
+    clearcell(screen, &row[col]);
+
+  return true;
 }
 
 static int premove(VTermRect rect, void *user)
 {
   VTermScreen *screen = user;
 
-  if(((screen->callbacks && screen->callbacks->sb_pushline) ||
-        (screen->callbacks_has_pushline4 && screen->callbacks && screen->callbacks->sb_pushline4)) &&
-     rect.start_row == 0 && rect.start_col == 0 &&        // starts top-left corner
+  if(rect.start_row == 0 && rect.start_col == 0 &&        // starts top-left corner
      rect.end_col == screen->cols &&                      // full width
      screen->buffer == screen->buffers[BUFIDX_PRIMARY]) { // not altscreen
     for(int row = 0; row < rect.end_row; row++) {
@@ -558,7 +617,8 @@ static void resize_buffer(VTermScreen *screen, int bufidx, int new_rows, int new
   while(old_row >= 0) {
     int old_row_end = old_row;
     /* TODO: Stop if dwl or dhl */
-    while(screen->reflow && old_lineinfo && old_row >= 0 && old_lineinfo[old_row].continuation)
+    /* The first visible row may continue a line still in scrollback. */
+    while(screen->reflow && old_lineinfo && old_row > 0 && old_lineinfo[old_row].continuation)
       old_row--;
     int old_row_start = old_row;
 
@@ -668,7 +728,8 @@ static void resize_buffer(VTermScreen *screen, int bufidx, int new_rows, int new
         new_col++;
       }
 
-      new_lineinfo[new_row].continuation = (new_row > new_row_start);
+      new_lineinfo[new_row].continuation = new_row > new_row_start ||
+          (old_lineinfo && old_lineinfo[old_row_start].continuation);
     }
 
     old_row = old_row_start - 1;
@@ -691,55 +752,16 @@ static void resize_buffer(VTermScreen *screen, int bufidx, int new_rows, int new
 
   if(old_row >= 0 && bufidx == BUFIDX_PRIMARY) {
     /* Push spare lines to scrollback buffer */
-    if((screen->callbacks && screen->callbacks->sb_pushline) ||
-          (screen->callbacks_has_pushline4 && screen->callbacks && screen->callbacks->sb_pushline4))
-      for(int row = 0; row <= old_row; row++) {
-        const VTermLineInfo *lineinfo = old_lineinfo + row;
-        sb_pushline_from_row(screen, row, lineinfo->continuation);
-      }
+    for(int row = 0; row <= old_row; row++)
+      sb_pushline_from_row(screen, row, old_lineinfo[row].continuation);
     if(active)
       statefields->pos.row -= (old_row + 1);
   }
-  if(new_row >= 0 && bufidx == BUFIDX_PRIMARY &&
-      screen->callbacks && screen->callbacks->sb_popline) {
+  if(new_row >= 0 && bufidx == BUFIDX_PRIMARY) {
     /* Try to backfill rows by popping scrollback buffer */
     while(new_row >= 0) {
-      if(!(screen->callbacks->sb_popline(old_cols, screen->sb_buffer, screen->cbdata)))
+      if(!sb_popline_to_row(screen, &new_buffer[new_row * new_cols], new_cols, &new_lineinfo[new_row]))
         break;
-
-      VTermPos pos = { .row = new_row };
-      for(pos.col = 0; pos.col < old_cols && pos.col < new_cols; pos.col += screen->sb_buffer[pos.col].width) {
-        VTermScreenCell *src = &screen->sb_buffer[pos.col];
-        ScreenCell *dst = &new_buffer[pos.row * new_cols + pos.col];
-
-        for(int i = 0; i < VTERM_MAX_CHARS_PER_CELL; i++) {
-          dst->chars[i] = src->chars[i];
-          if(!src->chars[i])
-            break;
-        }
-
-        dst->pen.bold      = src->attrs.bold;
-        dst->pen.underline = src->attrs.underline;
-        dst->pen.italic    = src->attrs.italic;
-        dst->pen.blink     = src->attrs.blink;
-        dst->pen.reverse   = src->attrs.reverse ^ screen->global_reverse;
-        dst->pen.conceal   = src->attrs.conceal;
-        dst->pen.strike    = src->attrs.strike;
-        dst->pen.font      = src->attrs.font;
-        dst->pen.small     = src->attrs.small;
-        dst->pen.baseline  = src->attrs.baseline;
-        dst->pen.uri       = src->uri;
-        dst->pen.dim       = src->attrs.dim;
-        dst->pen.overline  = src->attrs.overline;
-
-        dst->pen.fg = src->fg;
-        dst->pen.bg = src->bg;
-
-        if(src->width == 2 && pos.col < (new_cols-1))
-          (dst + 1)->chars[0] = (uint32_t) -1;
-      }
-      for( ; pos.col < new_cols; pos.col++)
-        clearcell(screen, &new_buffer[pos.row * new_cols + pos.col]);
       new_row--;
 
       if(active)
@@ -908,6 +930,7 @@ static VTermScreen *screen_new(VTerm *vt)
   screen->callbacks = NULL;
   screen->cbdata    = NULL;
   screen->callbacks_has_pushline4 = false;
+  screen->callbacks_has_popline4 = false;
 
   screen->buffers[BUFIDX_PRIMARY] = alloc_buffer(screen, rows, cols);
 
@@ -1090,6 +1113,8 @@ void vterm_screen_set_callbacks(VTermScreen *screen, const VTermScreenCallbacks 
 {
   screen->callbacks = callbacks;
   screen->cbdata = user;
+  screen->callbacks_has_pushline4 = false;
+  screen->callbacks_has_popline4 = false;
 }
 
 void *vterm_screen_get_cbdata(VTermScreen *screen)
@@ -1100,6 +1125,11 @@ void *vterm_screen_get_cbdata(VTermScreen *screen)
 void vterm_screen_callbacks_has_pushline4(VTermScreen *screen)
 {
   screen->callbacks_has_pushline4 = true;
+}
+
+void vterm_screen_callbacks_has_popline4(VTermScreen *screen)
+{
+  screen->callbacks_has_popline4 = true;
 }
 
 void vterm_screen_set_unrecognised_fallbacks(VTermScreen *screen, const VTermStateFallbacks *fallbacks, void *user)

@@ -26,6 +26,17 @@ The green bar marks the first column after each sample. “Split writes” sends
 
 The fork also inherits Neovim's scrollback continuation flag. For example, when a long command wraps onto two rows and scrolls into history, a frontend can copy it as one line while preserving an explicit newline.
 
+To preserve soft wraps when the screen grows, store the continuation flag from
+`sb_pushline4` with each row. In `sb_popline4`, restore the newest row and its
+flag through `bool *continuation`. Return 1 on success or 0 when history is empty.
+Enable both callbacks after registering the table:
+
+```c
+vterm_screen_set_callbacks(screen, &callbacks, user);
+vterm_screen_callbacks_has_pushline4(screen);
+vterm_screen_callbacks_has_popline4(screen);
+```
+
 ## Build and test
 
 The library requires a C99 compiler, CMake 3.31 or later, and ICU (i18n and uc). The standalone test suite also uses Perl.

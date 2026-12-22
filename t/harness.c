@@ -582,8 +582,37 @@ static int screen_damage(VTermRect rect, void *user)
 }
 
 static int want_screen_scrollback = 0;
+/* WANTSCREEN B stores real rows instead of synthesizing "ABCDE" on pop. */
+static bool want_screen_popline4;
+static struct ScrollbackRow {
+  struct ScrollbackRow *prev;
+  int cols;
+  bool continuation;
+  VTermScreenCell cells[];
+} *scrollback;
+
+static void clear_scrollback(void)
+{
+  while(scrollback) {
+    struct ScrollbackRow *row = scrollback;
+    scrollback = row->prev;
+    free(row);
+  }
+}
+
 static int screen_sb_pushline4(int cols, const VTermScreenCell *cells, bool continuation, void *user)
 {
+  if(want_screen_popline4) {
+    struct ScrollbackRow *row = malloc(sizeof *row + cols * sizeof *cells);
+    if(!row)
+      abort();
+    row->prev = scrollback;
+    row->cols = cols;
+    row->continuation = continuation;
+    memcpy(row->cells, cells, cols * sizeof *cells);
+    scrollback = row;
+  }
+
   if(!want_screen_scrollback)
     return 1;
 
@@ -618,8 +647,27 @@ static int screen_sb_popline(int cols, VTermScreenCell *cells, void *user)
   return 1;
 }
 
+static int screen_sb_popline4(int cols, VTermScreenCell *cells, bool *continuation, void *user)
+{
+  if(!scrollback)
+    return 0;
+
+  struct ScrollbackRow *row = scrollback;
+  scrollback = row->prev;
+  *continuation = row->continuation;
+  int count = cols < row->cols ? cols : row->cols;
+  memcpy(cells, row->cells, count * sizeof *cells);
+  for(int col = count; col < cols; col++)
+    cells[col] = (VTermScreenCell){ .width = 1 };
+  free(row);
+
+  printf("sb_popline4 %d%s\n", cols, *continuation ? " cont" : "");
+  return 1;
+}
+
 static int screen_sb_clear(void *user)
 {
+  clear_scrollback();
   if(!want_screen_scrollback)
     return 1;
 
@@ -635,6 +683,7 @@ VTermScreenCallbacks screen_cbs = {
   .sb_popline   = screen_sb_popline,
   .sb_clear     = screen_sb_clear,
   .sb_pushline4 = screen_sb_pushline4,
+  .sb_popline4  = screen_sb_popline4,
 };
 
 int main(int argc, char **argv)
@@ -758,12 +807,17 @@ int main(int argc, char **argv)
         case 'b':
           want_screen_scrollback = sense;
           break;
+        case 'B':
+          want_screen_popline4 = sense;
+          break;
         case 'r':
           vterm_screen_enable_reflow(screen, sense);
           break;
         default:
           fprintf(stderr, "Unrecognised WANTSCREEN flag '%c'\n", line[i]);
         }
+      if(want_screen_popline4)
+        vterm_screen_callbacks_has_popline4(screen);
     }
 
     else if(sscanf(line, "UTF8 %d", &flag)) {
@@ -1253,6 +1307,7 @@ int main(int argc, char **argv)
     printf(err ? "?\n" : "DONE\n");
   }
 
+  clear_scrollback();
   vterm_free(vt);
 
   return 0;
